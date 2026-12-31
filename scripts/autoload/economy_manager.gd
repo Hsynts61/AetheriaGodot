@@ -6,7 +6,7 @@ const UPGRADE_DEFS := [
 	{
 		"id": "lantern",
 		"name": "Fener Alevi",
-		"icon": "🔥",
+		"icon": "[ALEV]",
 		"desc": "Fener ışığı ve Parlama sersemletme menzilini artırır.",
 		"max_level": 5,
 		"base_cost": 160,
@@ -15,7 +15,7 @@ const UPGRADE_DEFS := [
 	{
 		"id": "boots",
 		"name": "Çevik Çizmeler",
-		"icon": "⚡",
+		"icon": "[HIZ]",
 		"desc": "Koşu hızını artırır ve Takla bekleme süresini kısaltır.",
 		"max_level": 5,
 		"base_cost": 180,
@@ -24,7 +24,7 @@ const UPGRADE_DEFS := [
 	{
 		"id": "cloak",
 		"name": "Gölge Pelerini",
-		"icon": "🧥",
+		"icon": "[GIZ]",
 		"desc": "Gölge Bekçilerinin seni fark etme hızını ve menzilini azaltır.",
 		"max_level": 5,
 		"base_cost": 200,
@@ -33,7 +33,7 @@ const UPGRADE_DEFS := [
 	{
 		"id": "vitality",
 		"name": "Ruh Zırhı",
-		"icon": "♥",
+		"icon": "[CAN]",
 		"desc": "Maksimum canını kalıcı olarak +1 artırır.",
 		"max_level": 3,
 		"base_cost": 280,

@@ -29,7 +29,7 @@ func setup(p_type: String, p_pos: Vector3, p_patrol: float, p_chase: float, p_ra
 	patrol_speed = p_patrol
 	chase_speed = p_chase
 	detect_range = p_range
-	global_position = p_pos
+	position = p_pos
 
 func _ready() -> void:
 	var col := CollisionShape3D.new()

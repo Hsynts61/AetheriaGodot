@@ -1,6 +1,7 @@
 class_name HUDController
 extends Control
 ## Pro Mobile Game Studio — Mobil-Öncelikli Türkçe HUD, Ayarlar, Mabed Dükkanı & Başparmak Kontrolleri
+## Godot varsayılan fontunda %100 net görünen emoji-siz (sıfır tofu kutusu) tipografi.
 
 @onready var gm: GameManager = get_node("/root/Main")
 
@@ -53,6 +54,14 @@ func _ready() -> void:
 	_build_ui()
 	_refresh_shop_preview()
 
+func _input(event: InputEvent) -> void:
+	if overlay and overlay.visible and not (shop_modal and shop_modal.visible):
+		if event is InputEventKey and event.pressed and not event.echo:
+			var kev := event as InputEventKey
+			if kev.keycode == KEY_ENTER or kev.keycode == KEY_KP_ENTER or kev.keycode == KEY_SPACE:
+				gm.start_game()
+				get_viewport().set_input_as_handled()
+
 func _panel_style(bg: Color, border: Color, radius := 12) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
@@ -92,7 +101,7 @@ func _build_ui() -> void:
 	top_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(top_bar)
 
-	# Sol Kart: Lira Portre + Bölüm + Hedef + Kalp/Anahtar/Kristal
+	# Sol Kart: Lira Portre + Bölüm + Hedef + Can/Anahtar/Aether
 	var left_card := PanelContainer.new()
 	left_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left_card.add_theme_stylebox_override("panel", _panel_style(Color(0.03, 0.05, 0.09, 0.84), Color("#eab308", 0.45)))
@@ -121,7 +130,7 @@ func _build_ui() -> void:
 	l_vbox.add_child(lbl_title)
 
 	lbl_obj = Label.new()
-	lbl_obj.text = "🔑 Anahtarı Bul (0/1)"
+	lbl_obj.text = "Anahtarı Bul (0/1)"
 	lbl_obj.add_theme_font_size_override("font_size", 11)
 	lbl_obj.add_theme_color_override("font_color", Color("#93c5fd"))
 	l_vbox.add_child(lbl_obj)
@@ -131,19 +140,19 @@ func _build_ui() -> void:
 	l_vbox.add_child(stats_row)
 
 	lbl_hearts = Label.new()
-	lbl_hearts.text = "♥♥♥"
-	lbl_hearts.add_theme_font_size_override("font_size", 14)
+	lbl_hearts.text = "CAN 3/3"
+	lbl_hearts.add_theme_font_size_override("font_size", 12)
 	lbl_hearts.add_theme_color_override("font_color", Color("#fb7185"))
 	stats_row.add_child(lbl_hearts)
 
 	lbl_keys = Label.new()
-	lbl_keys.text = "🔑0/1"
+	lbl_keys.text = "K:0/1"
 	lbl_keys.add_theme_font_size_override("font_size", 12)
 	lbl_keys.add_theme_color_override("font_color", Color("#facc15"))
 	stats_row.add_child(lbl_keys)
 
 	lbl_shards = Label.new()
-	lbl_shards.text = "✦0/5"
+	lbl_shards.text = "A:0/5"
 	lbl_shards.add_theme_font_size_override("font_size", 12)
 	lbl_shards.add_theme_color_override("font_color", Color("#22d3ee"))
 	stats_row.add_child(lbl_shards)
@@ -188,15 +197,15 @@ func _build_ui() -> void:
 		tab_btns.append(tb)
 
 	var btn_set := Button.new()
-	btn_set.text = "☀"
-	btn_set.add_theme_font_size_override("font_size", 12)
+	btn_set.text = "ISIK"
+	btn_set.add_theme_font_size_override("font_size", 10)
 	btn_set.add_theme_stylebox_override("normal", _btn_style(Color(1, 1, 1, 0.08), Color("#eab308", 0.5), 8))
 	btn_set.pressed.connect(_toggle_settings)
 	tab_row.add_child(btn_set)
 
 	var btn_pause := Button.new()
-	btn_pause.text = "⏸"
-	btn_pause.add_theme_font_size_override("font_size", 12)
+	btn_pause.text = "||"
+	btn_pause.add_theme_font_size_override("font_size", 11)
 	btn_pause.add_theme_stylebox_override("normal", _btn_style(Color(1, 1, 1, 0.08), Color(1, 1, 1, 0.25), 8))
 	btn_pause.pressed.connect(func(): gm.toggle_pause())
 	tab_row.add_child(btn_pause)
@@ -256,7 +265,7 @@ func _build_ui() -> void:
 	var br_row := HBoxContainer.new()
 	sp_vb.add_child(br_row)
 	var br_t := Label.new()
-	br_t.text = "☀ PARLAKLIK"
+	br_t.text = "PARLAKLIK"
 	br_t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	br_t.add_theme_font_size_override("font_size", 12)
 	br_t.add_theme_color_override("font_color", Color("#fde68a"))
@@ -283,22 +292,22 @@ func _build_ui() -> void:
 	sp_vb.add_child(tog_row)
 
 	btn_mute = Button.new()
-	btn_mute.text = "🔇 Kapalı" if SaveManager.data["settings"]["muted"] else "🔊 Ses"
+	btn_mute.text = "Ses: KAPALI" if SaveManager.data["settings"]["muted"] else "Ses: ACIK"
 	btn_mute.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_mute.pressed.connect(func():
 		SaveManager.data["settings"]["muted"] = not SaveManager.data["settings"]["muted"]
 		SaveManager.save_now()
-		btn_mute.text = "🔇 Kapalı" if SaveManager.data["settings"]["muted"] else "🔊 Ses"
+		btn_mute.text = "Ses: KAPALI" if SaveManager.data["settings"]["muted"] else "Ses: ACIK"
 	)
 	tog_row.add_child(btn_mute)
 
 	btn_haptic = Button.new()
-	btn_haptic.text = "📳 Titreşim" if SaveManager.data["settings"]["haptics"] else "📴 Titreşim"
+	btn_haptic.text = "Titresim: ON" if SaveManager.data["settings"]["haptics"] else "Titresim: OFF"
 	btn_haptic.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_haptic.pressed.connect(func():
 		SaveManager.data["settings"]["haptics"] = not SaveManager.data["settings"]["haptics"]
 		SaveManager.save_now()
-		btn_haptic.text = "📳 Titreşim" if SaveManager.data["settings"]["haptics"] else "📴 Titreşim"
+		btn_haptic.text = "Titresim: ON" if SaveManager.data["settings"]["haptics"] else "Titresim: OFF"
 	)
 	tog_row.add_child(btn_haptic)
 
@@ -340,8 +349,8 @@ func _build_ui() -> void:
 	right_deck.add_child(stance_row)
 
 	btn_stealth = Button.new()
-	btn_stealth.text = "🤫 GİZLİ"
-	btn_stealth.custom_minimum_size = Vector2(82, 38)
+	btn_stealth.text = "GİZLİ"
+	btn_stealth.custom_minimum_size = Vector2(78, 38)
 	btn_stealth.add_theme_stylebox_override("normal", _btn_style(Color(0.05, 0.09, 0.16, 0.88), Color("#38bdf8", 0.6)))
 	btn_stealth.pressed.connect(func():
 		if gm.player:
@@ -352,8 +361,8 @@ func _build_ui() -> void:
 	stance_row.add_child(btn_stealth)
 
 	btn_sprint = Button.new()
-	btn_sprint.text = "⚡ SPRINT"
-	btn_sprint.custom_minimum_size = Vector2(92, 38)
+	btn_sprint.text = "SPRINT"
+	btn_sprint.custom_minimum_size = Vector2(86, 38)
 	btn_sprint.add_theme_stylebox_override("normal", _btn_style(Color(0.05, 0.09, 0.16, 0.88), Color("#eab308", 0.6)))
 	btn_sprint.pressed.connect(func():
 		if gm.player:
@@ -369,7 +378,7 @@ func _build_ui() -> void:
 	right_deck.add_child(act_row)
 
 	btn_eagle = Button.new()
-	btn_eagle.text = "👁\nKARTAL"
+	btn_eagle.text = "KARTAL"
 	btn_eagle.custom_minimum_size = Vector2(62, 62)
 	btn_eagle.add_theme_font_size_override("font_size", 11)
 	btn_eagle.add_theme_stylebox_override("normal", _btn_style(Color(0.05, 0.14, 0.28, 0.92), Color("#38bdf8"), 31))
@@ -377,7 +386,7 @@ func _build_ui() -> void:
 	act_row.add_child(btn_eagle)
 
 	btn_flare = Button.new()
-	btn_flare.text = "🔥\nPARLA"
+	btn_flare.text = "PARLA"
 	btn_flare.custom_minimum_size = Vector2(64, 64)
 	btn_flare.add_theme_font_size_override("font_size", 11)
 	btn_flare.add_theme_stylebox_override("normal", _btn_style(Color(0.35, 0.11, 0.05, 0.94), Color("#fb923c"), 32))
@@ -385,7 +394,7 @@ func _build_ui() -> void:
 	act_row.add_child(btn_flare)
 
 	btn_vault = Button.new()
-	btn_vault.text = "✦\nTAKLA"
+	btn_vault.text = "TAKLA"
 	btn_vault.custom_minimum_size = Vector2(74, 74)
 	btn_vault.add_theme_font_size_override("font_size", 12)
 	btn_vault.add_theme_stylebox_override("normal", _btn_style(Color("#b45309"), Color("#fef08a"), 37))
@@ -396,6 +405,7 @@ func _build_ui() -> void:
 	overlay = ColorRect.new()
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.color = Color(0.02, 0.04, 0.08, 0.88)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(overlay)
 
 	var ov_center := VBoxContainer.new()
@@ -406,6 +416,7 @@ func _build_ui() -> void:
 	ov_center.offset_bottom = 220
 	ov_center.alignment = BoxContainer.ALIGNMENT_CENTER
 	ov_center.add_theme_constant_override("separation", 12)
+	ov_center.mouse_filter = Control.MOUSE_FILTER_PASS
 	overlay.add_child(ov_center)
 
 	var hero_img := TextureRect.new()
@@ -414,6 +425,7 @@ func _build_ui() -> void:
 	hero_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	hero_img.custom_minimum_size = Vector2(96, 96)
 	hero_img.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	hero_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ov_center.add_child(hero_img)
 
 	ov_title = Label.new()
@@ -424,7 +436,7 @@ func _build_ui() -> void:
 	ov_center.add_child(ov_title)
 
 	ov_sub = Label.new()
-	ov_sub.text = "360° animasyonlu Lira ile 3 labirenti fethet.\n🔥 PARLA ile bekçileri sersemlet, ✦ Aether biriktirip güçlen!"
+	ov_sub.text = "360° animasyonlu Lira ile 3 labirenti fethet.\nPARLA ile bekçileri sersemlet, Aether biriktirip güçlen!"
 	ov_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ov_sub.autowrap_mode = TextServer.AUTOWRAP_WORD
 	ov_sub.add_theme_font_size_override("font_size", 13)
@@ -447,7 +459,7 @@ func _build_ui() -> void:
 	ov_center.add_child(btn_primary)
 
 	btn_shop = Button.new()
-	btn_shop.text = "🛒 GELİŞTİR (120✦)"
+	btn_shop.text = "GELİŞTİR (120 Aether)"
 	btn_shop.custom_minimum_size = Vector2(240, 48)
 	btn_shop.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	btn_shop.add_theme_stylebox_override("normal", _btn_style(Color(0.92, 0.70, 0.03, 0.22), Color("#eab308"), 14))
@@ -485,15 +497,15 @@ func _build_ui() -> void:
 	var s_head := HBoxContainer.new()
 	s_vb.add_child(s_head)
 	var stitle := Label.new()
-	stitle.text = "✦ MABED YÜKSELTMELERİ"
+	stitle.text = "MABED YÜKSELTMELERİ"
 	stitle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stitle.add_theme_font_size_override("font_size", 16)
 	stitle.add_theme_color_override("font_color", Color("#fde68a"))
 	s_head.add_child(stitle)
 
 	shop_bank_lbl = Label.new()
-	shop_bank_lbl.text = "✦ 120"
-	shop_bank_lbl.add_theme_font_size_override("font_size", 15)
+	shop_bank_lbl.text = "120 Aether"
+	shop_bank_lbl.add_theme_font_size_override("font_size", 14)
 	shop_bank_lbl.add_theme_color_override("font_color", Color("#22d3ee"))
 	s_head.add_child(shop_bank_lbl)
 
@@ -520,9 +532,9 @@ func _toggle_settings() -> void:
 func _refresh_shop_preview() -> void:
 	var bank := int(SaveManager.data.get("aether_bank", 0))
 	if btn_shop:
-		btn_shop.text = "🛒 GELİŞTİR (%d✦)" % bank
+		btn_shop.text = "GELİŞTİR (%d Aether)" % bank
 	if shop_bank_lbl:
-		shop_bank_lbl.text = "✦ %d" % bank
+		shop_bank_lbl.text = "%d Aether" % bank
 
 func _open_shop() -> void:
 	_render_shop_cards()
@@ -571,7 +583,7 @@ func _render_shop_cards() -> void:
 			buy_btn.text = "MAKS"
 			buy_btn.disabled = true
 		else:
-			buy_btn.text = "%d✦" % cost
+			buy_btn.text = "%d A" % cost
 			buy_btn.disabled = bank < cost
 			buy_btn.add_theme_stylebox_override("normal", _btn_style(Color("#b45309"), Color("#facc15"), 10))
 			var upg_id := id
@@ -602,39 +614,36 @@ func on_state_changed(new_state: GameManager.State, cfg: Dictionary) -> void:
 	match new_state:
 		GameManager.State.MENU:
 			ov_title.text = "AETHERIA 3D"
-			ov_sub.text = "360° animasyonlu Lira ile 3 labirenti fethet.\n🔥 PARLA ile bekçileri sersemlet, ✦ Aether biriktir!"
+			ov_sub.text = "360° animasyonlu Lira ile 3 labirenti fethet.\nPARLA ile bekçileri sersemlet, Aether biriktir!"
 			btn_primary.text = "3D OYUNA BAŞLA"
 		GameManager.State.PAUSED:
 			ov_title.text = "DURAKLATILDI"
 			ov_sub.text = "Bölüm %d: %s" % [cfg["index"], cfg["name"]]
-			ov_stats.text = "Skor: %d  •  Banka: %d✦" % [gm.score, SaveManager.data["aether_bank"]]
+			ov_stats.text = "Skor: %d  •  Banka: %d Aether" % [gm.score, SaveManager.data["aether_bank"]]
 			btn_primary.text = "DEVAM ET"
 		GameManager.State.LEVEL_CLEAR:
 			ov_title.text = "BÖLÜM TAMAMLANDI!"
 			ov_sub.text = "%s fethedildi!" % cfg["name"]
-			ov_stats.text = "Skor: %d  •  Banka: %d✦" % [gm.score, SaveManager.data["aether_bank"]]
-			btn_primary.text = "SONRAKİ BÖLÜM →"
+			ov_stats.text = "Skor: %d  •  Banka: %d Aether" % [gm.score, SaveManager.data["aether_bank"]]
+			btn_primary.text = "SONRAKİ BÖLÜM"
 		GameManager.State.GAME_OVER:
 			ov_title.text = "GÖLGELER KAZANDI"
 			ov_sub.text = "Lira düştü! Yükseltme alıp tekrar dene."
-			ov_stats.text = "Skor: %d  •  Banka: %d✦" % [gm.score, SaveManager.data["aether_bank"]]
+			ov_stats.text = "Skor: %d  •  Banka: %d Aether" % [gm.score, SaveManager.data["aether_bank"]]
 			btn_primary.text = "TEKRAR DENE"
 		GameManager.State.VICTORY:
 			ov_title.text = "ZAFER! FENER YANDI"
 			ov_sub.text = "Tüm 3 labirenti fethettin! En yüksek skor: %d" % SaveManager.data["high_score"]
-			ov_stats.text = "Toplam Skor: %d  •  Banka: %d✦" % [gm.score, SaveManager.data["aether_bank"]]
+			ov_stats.text = "Toplam Skor: %d  •  Banka: %d Aether" % [gm.score, SaveManager.data["aether_bank"]]
 			btn_primary.text = "YENİDEN OYNA"
 
 func update_hud(info: Dictionary) -> void:
 	lbl_title.text = "%s • B%d" % [String(info["level_name"]).to_upper(), int(info["level_idx"]) + 1]
-	lbl_obj.text = "✨ Çıkış Portalına Koş!" if info["door_open"] else "🔑 Anahtarı Bul (%d/%d)" % [info["keys"], info["total_keys"]]
+	lbl_obj.text = "Çıkış Portalına Koş!" if info["door_open"] else "Anahtarı Bul (%d/%d)" % [info["keys"], info["total_keys"]]
 
-	var h_str := ""
-	for i in range(int(info["max_health"])):
-		h_str += "♥" if i < int(info["health"]) else "♡"
-	lbl_hearts.text = h_str
-	lbl_keys.text = "🔑%d/%d" % [info["keys"], info["total_keys"]]
-	lbl_shards.text = "✦%d/%d" % [info["shards"], info["total_shards"]]
+	lbl_hearts.text = "CAN %d/%d" % [int(info["health"]), int(info["max_health"])]
+	lbl_keys.text = "K:%d/%d" % [info["keys"], info["total_keys"]]
+	lbl_shards.text = "A:%d/%d" % [info["shards"], info["total_shards"]]
 	lbl_score.text = str(info["score"])
 
 	var secs := int(info["elapsed"])
@@ -646,10 +655,10 @@ func update_hud(info: Dictionary) -> void:
 		lbl_combo.text = "COMBO x%d" % combo
 
 	var fcd := float(info["flare_cd"])
-	btn_flare.text = "🔥\n%ds" % int(ceil(fcd)) if fcd > 0.1 else "🔥\nPARLA"
+	btn_flare.text = "%ds" % int(ceil(fcd)) if fcd > 0.1 else "PARLA"
 
 	var vcd := float(info["vault_cd"])
-	btn_vault.text = "✦\n%.1fs" % vcd if vcd > 0.05 else "✦\nTAKLA"
+	btn_vault.text = "%.1fs" % vcd if vcd > 0.05 else "TAKLA"
 
 	for i in range(tab_btns.size()):
 		var active := (i == int(info["level_idx"]))

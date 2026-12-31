@@ -149,7 +149,7 @@ func _on_player_vault(origin: Vector3) -> void:
 			AudioManager.play_close_call()
 			particle_pool.burst(origin + Vector3(0.0, 1.0, 0.0), Color("#38bdf8"), 14, 4.4, 0.5)
 			if hud and hud.has_method("show_toast"):
-				hud.show_toast("⚡ YAKIN KAÇIŞ! +150 SKOR • +15✦")
+				hud.show_toast("YAKIN KAÇIŞ! +150 SKOR • +15 Aether")
 			break
 
 func _on_player_flare(origin: Vector3, radius: float, stun_duration: float) -> void:
@@ -171,14 +171,14 @@ func _on_player_flare(origin: Vector3, radius: float, stun_duration: float) -> v
 	if stunned_count > 0:
 		score += stunned_count * 120
 		if hud and hud.has_method("show_toast"):
-			hud.show_toast("🔥 FENER PARLAMASI! %d Bekçi Sersemledi!" % stunned_count)
+			hud.show_toast("FENER PARLAMASI! %d Bekçi Sersemledi!" % stunned_count)
 	elif hud and hud.has_method("show_toast"):
-		hud.show_toast("🔥 Fener Parlaması Yayıldı!")
+		hud.show_toast("Fener Parlaması Yayıldı!")
 
 func _on_eagle_toggled(active: bool) -> void:
 	if hud and hud.has_method("show_toast"):
 		if active:
-			hud.show_toast("👁 KARTAL GÖRÜŞÜ • ALTIN: HEDEF | KIZIL: TEHLİKE")
+			hud.show_toast("KARTAL GÖRÜŞÜ • ALTIN: HEDEF | KIZIL: TEHLİKE")
 		else:
 			hud.show_toast("Kartal Görüşü Kapatıldı")
 
@@ -234,9 +234,9 @@ func _physics_process(delta: float) -> void:
 				maze_builder.unlock_door()
 				AudioManager.play_door_open()
 				if hud and hud.has_method("show_toast"):
-					hud.show_toast("🔓 Rün Kapısı Açıldı! Çıkış Portalına Koş!")
+					hud.show_toast("Rün Kapısı Açıldı! Çıkış Portalına Koş!")
 			elif hud and hud.has_method("show_toast"):
-				hud.show_toast("🔑 Anahtar Alındı (%d/%d)" % [keys_collected, total_keys])
+				hud.show_toast("Anahtar Alındı (%d/%d)" % [keys_collected, total_keys])
 
 	# Aether Kristali + Kombo sistemi
 	for s in maze_builder.shards:
