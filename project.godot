@@ -10,6 +10,9 @@ config/name="AETHERIA 3D: Kayıp Fenerlerin Labirenti"
 config/description="360° Mixamo iskeletli Lira, AC II 3 katmanlı hareket sistemi, Fener Parlaması, Kombo ve Mabed Yükseltmeleri ile 3D karanlık fantezi labirent oyunu."
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
+boot_splash/bg_color=Color(0.027451, 0.0392157, 0.0627451, 1)
+boot_splash/show_image=false
+boot_splash/fullsize=false
 config/icon="res://icon.svg"
 
 [autoload]
