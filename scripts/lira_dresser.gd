@@ -170,7 +170,7 @@ static func spawn_lira(parent: Node3D) -> Dictionary:
 
 			lantern_light = OmniLight3D.new()
 			lantern_light.light_color = Color("#ffbf4a")
-			lantern_light.light_energy = 3.2
+			lantern_light.light_energy = 1.55
 			lantern_light.omni_range = 12.5
 			lantern_light.shadow_enabled = true
 			lantern_light.position = Vector3(0.0, -0.12, 0.05)
@@ -179,7 +179,7 @@ static func spawn_lira(parent: Node3D) -> Dictionary:
 	if lantern_light == null:
 		lantern_light = OmniLight3D.new()
 		lantern_light.light_color = Color("#ffbf4a")
-		lantern_light.light_energy = 3.2
+		lantern_light.light_energy = 1.55
 		lantern_light.omni_range = 12.5
 		lantern_light.position = Vector3(0.35, 1.15, 0.35)
 		rig_root.add_child(lantern_light)

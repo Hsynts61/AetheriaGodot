@@ -25,7 +25,7 @@ func _default_data() -> Dictionary:
 			"vitality": 0,
 		},
 		"settings": {
-			"brightness": 130,
+			"brightness": 100,
 			"muted": false,
 			"haptics": true,
 			"debug_fps": false,

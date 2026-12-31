@@ -132,63 +132,65 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("eagle_vision"):
 		toggle_eagle_vision()
 
-	# Fener ışığı canlı nefes alma efekti
+	# Fener ışığı yumuşak sıcak parlama (parlama/glare yapmaz)
 	if lantern_light:
-		var pulse := 1.0 + sin(Time.get_ticks_msec() * 0.008) * 0.08
-		lantern_light.light_energy = (4.6 if eagle_vision else 3.2) * pulse
+		var pulse := 1.0 + sin(Time.get_ticks_msec() * 0.008) * 0.06
+		lantern_light.light_energy = (2.4 if eagle_vision else 1.55) * pulse
 
 	if vault_timer > 0.0:
 		vault_timer = maxf(0.0, vault_timer - delta)
-		velocity = vault_dir * (float(stats.get("sprint_speed", 8.1)) * 1.48)
+		velocity = vault_dir * (float(stats.get("sprint_speed", 12.2)) * 1.42)
 		velocity.y = 0.0
 		if model_root:
-			model_root.rotation.y = lerp_angle(model_root.rotation.y, atan2(vault_dir.x, vault_dir.z), delta * 18.0)
+			model_root.rotation.y = lerp_angle(model_root.rotation.y, atan2(vault_dir.x, vault_dir.z), delta * 22.0)
 			model_root.position.y = sin((vault_timer / 0.30) * PI) * 0.42
-		LiraDresser.play_matching_anim(anim_player, "run", 1.5)
+		LiraDresser.play_matching_anim(anim_player, "run", 1.7)
 		move_and_slide()
 		return
 
 	if model_root:
-		model_root.position.y = lerpf(model_root.position.y, 0.0, delta * 16.0)
+		model_root.position.y = lerpf(model_root.position.y, 0.0, delta * 18.0)
 
 	var move_dir := _get_move_vector()
 	var move_len := move_dir.length()
 
-	if move_len > 0.06:
-		var target_speed := float(stats.get("run_speed", 5.4))
-		var anim_name := "walk"
-		var anim_speed := 1.15
+	if move_len > 0.05:
+		var target_speed := float(stats.get("run_speed", 8.4))
+		var anim_name := "run"
+		var anim_speed := 1.32
 
 		if is_stealthing():
-			target_speed = float(stats.get("walk_speed", 2.6))
+			target_speed = float(stats.get("walk_speed", 4.2))
 			anim_name = "walk"
-			anim_speed = 0.72
+			anim_speed = 1.05
 		elif is_sprinting():
-			target_speed = float(stats.get("sprint_speed", 8.1))
+			target_speed = float(stats.get("sprint_speed", 12.2))
 			anim_name = "run"
-			anim_speed = 1.32
-		elif move_len > 0.78:
-			anim_name = "run"
-			anim_speed = 1.02
+			anim_speed = 1.65
+		elif move_len < 0.45:
+			anim_name = "walk"
+			anim_speed = 1.22
 
-		var desired_vel := move_dir * target_speed
-		velocity.x = lerpf(velocity.x, desired_vel.x, delta * 13.0)
-		velocity.z = lerpf(velocity.z, desired_vel.z, delta * 13.0)
+		# Mobil joystick'te küçük itişte bile hızlı tepki veren güç eğrisi
+		var responsive_mag := pow(clampf(move_len, 0.0, 1.0), 0.55)
+		var desired_vel := move_dir.normalized() * (target_speed * responsive_mag)
+		velocity.x = lerpf(velocity.x, desired_vel.x, delta * 18.0)
+		velocity.z = lerpf(velocity.z, desired_vel.z, delta * 18.0)
 		velocity.y = 0.0
 
 		if model_root:
 			var target_yaw := atan2(move_dir.x, move_dir.z)
-			model_root.rotation.y = lerp_angle(model_root.rotation.y, target_yaw, delta * 14.0)
+			model_root.rotation.y = lerp_angle(model_root.rotation.y, target_yaw, delta * 18.0)
 
 		LiraDresser.play_matching_anim(anim_player, anim_name, anim_speed)
 
 		step_timer -= delta
 		if step_timer <= 0.0:
-			step_timer = 0.28 if is_sprinting() else (0.50 if is_stealthing() else 0.38)
+			step_timer = 0.24 if is_sprinting() else (0.42 if is_stealthing() else 0.31)
 			AudioManager.play_step(is_sprinting())
 	else:
-		velocity.x = lerpf(velocity.x, 0.0, delta * 14.0)
-		velocity.z = lerpf(velocity.z, 0.0, delta * 14.0)
+		velocity.x = lerpf(velocity.x, 0.0, delta * 18.0)
+		velocity.z = lerpf(velocity.z, 0.0, delta * 18.0)
 		velocity.y = 0.0
 		LiraDresser.play_matching_anim(anim_player, "idle", 1.0)
 

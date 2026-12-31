@@ -67,10 +67,10 @@ func compute_player_stats() -> Dictionary:
 
 	return {
 		"max_health": 3 + vit,
-		"walk_speed": 2.6 + boo * 0.14,
-		"run_speed": 5.4 + boo * 0.24,
-		"sprint_speed": 8.1 + boo * 0.34,
-		"vault_cooldown": maxf(0.75, 1.35 - boo * 0.11),
+		"walk_speed": 4.2 + boo * 0.25,
+		"run_speed": 8.4 + boo * 0.42,
+		"sprint_speed": 12.2 + boo * 0.55,
+		"vault_cooldown": maxf(0.55, 1.05 - boo * 0.10),
 		"lantern_range": 12.5 + lan * 1.4,
 		"flare_radius": 5.6 + lan * 0.85,
 		"flare_stun_duration": 3.0 + lan * 0.45,
