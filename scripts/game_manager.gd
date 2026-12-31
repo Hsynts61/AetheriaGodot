@@ -69,10 +69,10 @@ func apply_brightness(percent: int) -> void:
 	SaveManager.save_now()
 	var factor := float(clamped) / 100.0
 	if world_env and world_env.environment:
-		world_env.environment.ambient_light_energy = 0.48 * factor
-		world_env.environment.tonemap_exposure = 0.74 * factor
+		world_env.environment.ambient_light_energy = 0.22 * factor
+		world_env.environment.tonemap_exposure = 0.86 * factor
 	if sun_light:
-		sun_light.light_energy = 0.62 * factor
+		sun_light.light_energy = 0.22 * factor
 
 func load_level(idx: int, auto_play: bool = true) -> void:
 	current_level_idx = clampi(idx, 0, levels.size() - 1)

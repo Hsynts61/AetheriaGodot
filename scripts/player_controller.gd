@@ -132,10 +132,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("eagle_vision"):
 		toggle_eagle_vision()
 
-	# Fener ışığı yumuşak sıcak parlama (parlama/glare yapmaz)
+	# Elindeki fenerden yayılan canlı alev titremeli ana ışık kaynağı
 	if lantern_light:
-		var pulse := 1.0 + sin(Time.get_ticks_msec() * 0.008) * 0.06
-		lantern_light.light_energy = (2.4 if eagle_vision else 1.55) * pulse
+		var t_ms := Time.get_ticks_msec() * 0.001
+		var flicker := 1.0 + sin(t_ms * 9.5) * 0.06 + sin(t_ms * 17.3) * 0.04
+		lantern_light.light_energy = (5.8 if eagle_vision else 4.2) * flicker
 
 	if vault_timer > 0.0:
 		vault_timer = maxf(0.0, vault_timer - delta)
